@@ -214,7 +214,7 @@ Floats can store integers accurately only up to 2^24 = 16,777,216.  In other wor
         . clear
         . set obs 1
         . gen datetime = mdyhms(01, 01, 2001, 01, 00, 0)
-        .  display %tc datetime[1]
+        .  display \%tc datetime[1]
          01jan2001 00:58:58
         ```
 
