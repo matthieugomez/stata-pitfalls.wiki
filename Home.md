@@ -2,7 +2,7 @@
 
 A list of common situations where Stata returns something different from what you may have in mind. 
 
-Feel free to share your own stories using the "Edit" button at the top right corner
+Feel free to share your own stories using the "Edit" button at the top right corner and adding your name in the list of contributors.
 
 
 # Missing values
@@ -373,7 +373,7 @@ Beyond the issue with missing value mentioned above, `collapse` can give unexpec
 - To lag a variable `v` in an unbalanced panel, use the operators `L.v` and `F.v` (which return the variable value at the past/future period) rather than `v[_n-1]` and `v[_n+1]` (which return the variable value at the previous/next row)
 
 
-# Thanks
+# Contributors
 This list was made with contributions from:
 - Roberto Ferrer @refp16
 - Joe Canner
