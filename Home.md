@@ -1,6 +1,6 @@
 Common situations where Stata silently returns something different from what you may have in mind. 
 
-I have set up this list as a Wiki so that it can be easily modified: feel free to edit it using the "Edit" button at the top right corner
+This list can be easily modified: feel free to edit it using the "Edit" button at the top right corner
 
 
 # Missing values
