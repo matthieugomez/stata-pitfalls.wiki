@@ -209,16 +209,14 @@ Floats can store integers accurately only up to 2^24 = 16,777,216.  In other wor
 	    id |   2.00e+07   2.00e+07
 	```
 
- 	The same issue happens when creating a variable representing dates of the form YYYYMMDD 
-
+ 	The same issue happens when creating a variable representing datetimes since datetimes are stored as the number of milliseconds since 01/01/1960)
 	```
-	. clear
-	. set obs 1
-	. gen a = 19991203
-	. display a[1]
-		19991204
-	```
-
+        . clear
+        . set obs 1
+	. gen datetime = mdyhms(01, 01, 2001, 01, 00, 0)
+        .  display %tc datetime[1]
+         01jan2001 00:58:58
+        ```
 
 
 - Converting a string to an integer, `real()` converts the string variable to a float by default. Rather, use 
