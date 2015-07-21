@@ -279,7 +279,7 @@ Since missing values are considered to be higher than anything, they are, in par
 (0 observations deleted)
 ```
 
-To avoid this issue, create boolean variable alternatively equal 1 and 0,  rather than rather 1 and missing.
+To avoid this issue, create boolean variable alternatively equal 1 and 0, rather than 1 and missing.
 
 ```
 . clear
