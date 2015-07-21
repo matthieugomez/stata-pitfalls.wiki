@@ -209,12 +209,13 @@ Floats can store integers accurately only up to 2^24 = 16,777,216.  In other wor
 	    id |   2.00e+07   2.00e+07
 	```
 
- 	The same issue happens when creating a variable representing datetimes since datetimes are stored as the number of milliseconds since 01/01/1960)
+ 	The same issue can be encountered when working with datetimes since datetimes are stored as the number of milliseconds since 01/01/1960)
+
 	```
         . clear
         . set obs 1
         . gen datetime = mdyhms(01, 01, 2001, 01, 00, 0)
-        .  display \%tc datetime[1]
+        .  display %tc datetime[1]
          01jan2001 00:58:58
         ```
 
