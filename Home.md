@@ -1,3 +1,5 @@
+# Stata Pitfalls
+
 This page lists common situations where Stata silently returns something different from what you may have in mind. 
 
 Feel free to share your own horror stories using the "Edit" button at the top right corner
