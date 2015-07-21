@@ -266,7 +266,7 @@ Types issues are discusses [here](http://blog.stata.com/tag/precision/)
 
 
 # Booleans
-Stata considers any value different from zero is considered as true
+Stata considers any value different from zero to be true
 
 
 ### Missing values
@@ -284,13 +284,13 @@ To avoid this issue, create boolean variable alternatively equal 1 and 0,  rathe
 ```
 . clear
 . set obs 10
-. gen condition =_n >= 5
+. gen condition = _n >= 5
 . keep if condition
 (4 observations deleted)
 ```
 
 ### Count
-`egen count` and `collapse (count)` count the number of **non missing observations**, not the number of observations that evaluate to true. Therefore, the following code is wrong
+`egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code is wrong
 
 ```
 . egen temp = count(state == 30)
@@ -363,7 +363,7 @@ Beyond the issue with missing value mentioned above, `collapse` can give unexpec
 	        nonmissing conflict                   (_merge==5)
 
 	```
-	In particular, usual follow up commands such as `keep if _merge == 3` takes a different meaning with the option `update`. To avoid this problem, direclty use the `keep` option in merge 
+	In particular, usual follow up commands such as `keep if _merge == 3` takes a different meaning with the option `update`. To avoid this problem, directly use the `keep` option in merge 
 
 	 ```
 	 . merge 1:1 using usingfile, update keep(matched) 
