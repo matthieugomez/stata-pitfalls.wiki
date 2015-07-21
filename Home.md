@@ -2,7 +2,7 @@
 
 A list of common situations where Stata returns something different from what you may have in mind. 
 
-Feel free to share your own stories using the "Edit" button at the top right corner and adding your name in the list of contributors.
+Feel free to share your own stories using the "Edit" button at the top right corner (don't forget to add your name in the list of contributors).
 
 
 # Missing values
