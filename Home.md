@@ -264,7 +264,7 @@ Types issues are discusses [here](http://blog.stata.com/tag/precision/)
 
 
 # Booleans
-Stata considers any value different from zero to be true
+Stata considers any numeric value different from zero to be true
 
 
 ### Missing values
@@ -288,12 +288,12 @@ To avoid this issue, create boolean variable alternatively equal 1 and 0, rather
 ```
 
 ### Count
-`egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code is wrong
+`egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code only returns the number of observations with non missing state
 
 ```
 . egen temp = count(state == 30)
 ```
-Instead, use
+To return the number of state with `state == 30`, use
 
 ```
 . egen temp = sum(state == 30)
