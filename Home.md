@@ -105,74 +105,6 @@ Feel free to share your own stories using the "Edit" button at the top right cor
 	The issue is discussed on the Statalist [here](http://www.stata.com/statalist/archive/2004-07/msg00779.html), [here](http://www.stata.com/statalist/archive/2007-10/msg00806.html), [here](http://www.stata.com/statalist/archive/2010-02/msg00422.html)
 
 
-- Don't use summary variables (i.e. obtained after `collapse` or `egen`) in a statistical model without checking first that these variables are missing for the same observations.
-
-	As an example, the following code generates `y` and `x` such that `y = 2*x + runiform()`,  then set `x` to missing every 13 rows, and `y` to missing every 11 rows.
-
-	```
-	. clear
-	. set seed 10
-	. set obs 10000
-	. gen a = mod(_n, 1000)
-	. gen x = uniform()
-	. gen y = 2 * x + uniform()
-	. replace y = . if mod(_n, 11) == 0
-	. replace x = . if mod(_n, 13) == 0
-	. collapse (mean) x y, by (a)
-	```
-
-	Regressing `y` on `x` yields a biased estimate for b:
-
-	```
-	. reg y x
-	      Source |       SS       df       MS              Number of obs =    1000
-	-------------+------------------------------           F(  1,   998) = 2330.48
-	       Model |  32.6328302     1  32.6328302           Prob > F      =  0.0000
-	    Residual |  13.9746306   998  .014002636           R-squared     =  0.7002
-	-------------+------------------------------           Adj R-squared =  0.6999
-	       Total |  46.6074608   999  .046654115           Root MSE      =  .11833
-	
-	------------------------------------------------------------------------------
-	           y |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
-	-------------+----------------------------------------------------------------
-	           x |   1.864172   .0386157    48.28   0.000     1.788395    1.939949
-	       _cons |   .5655158   .0195333    28.95   0.000     .5271848    .6038469
-	------------------------------------------------------------------------------
-	```
-
-	To avoid this situation, first flag/remove all missing observations where any of the variable is missing
-
-	```
-	. clear
-	. set seed 10
-	. set obs 10000
-	. gen a = mod(_n, 1000)
-	. gen x = uniform()
-	. gen y = 2 * x + uniform()
-	. replace y = . if mod(_n, 11) == 0
-	. replace x = . if mod(_n, 13) == 0
-	. keep if !missing(x) & !missing(y)
-	. collapse (mean) x y, by (a)
-	. reg y x
-	
-	      Source |       SS       df       MS              Number of obs =    1000
-	-------------+------------------------------           F(  1,   998) = 4291.64
-	       Model |  42.2154102     1  42.2154102           Prob > F      =  0.0000
-	    Residual |  9.81699173   998  .009836665           R-squared     =  0.8113
-	-------------+------------------------------           Adj R-squared =  0.8111
-	       Total |  52.0324019   999  .052084486           Root MSE      =  .09918
-	
-	------------------------------------------------------------------------------
-	           y |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
-	-------------+----------------------------------------------------------------
-	           x |   2.002737   .0305712    65.51   0.000     1.942746    2.062728
-	       _cons |   .4996378   .0154767    32.28   0.000     .4692672    .5300085
-	------------------------------------------------------------------------------
-	```
-
-	This situation is commonly encountered when constructing leave-one-out regressors.
-
-
 
 # Floats
 Variables in Stata are stored in float (called "single precision" or Float32 in other languages) by default, which creates some specific issues.
@@ -293,10 +225,9 @@ To avoid this issue, create boolean variable alternatively equal 1 and 0, rather
 - Regex: Stata does not support positive / negative look aheads / behind, nor counting operators (using braces).
 
 
-# Collapse
-Beyond the issue with missing value mentioned above, `collapse` can give unexpected results when using weights.
+# Egen and collapse
 
--  Observations with missing or zero weights are removed from  *all* the computations, even those in (rawsum)
+- `collapse` can give unexpected results when using weights. Observations with missing or zero weights are removed from  *all* the computations, even those in (rawsum)
 
 	```
 	. clear
@@ -336,18 +267,85 @@ Beyond the issue with missing value mentioned above, `collapse` can give unexpec
 	. collapse (sum) a [iw = w]
 	```
 
-# Egen
-### Count
-`egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code only returns the number of observations with non missing state
+- `egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code only returns the number of observations with non missing state
 
-```
-. egen temp = count(state == 30)
-```
-To return the number of state with `state == 30`, use
+  ```
+  . egen temp = count(state == 30)
+  ```
+  To return the number of state with `state == 30`, use
 
-```
-. egen temp = sum(state == 30)
-```
+  ```
+  . egen temp = sum(state == 30)
+  ```
+
+
+- Don't use summary variables (i.e. obtained after `collapse` or `egen`) in a statistical model without checking first that these variables are missing for the same observations.
+
+	As an example, the following code generates `y` and `x` such that `y = 2*x + runiform()`,  then set `x` to missing every 13 rows, and `y` to missing every 11 rows.
+
+	```
+	. clear
+	. set seed 10
+	. set obs 10000
+	. gen a = mod(_n, 1000)
+	. gen x = uniform()
+	. gen y = 2 * x + uniform()
+	. replace y = . if mod(_n, 11) == 0
+	. replace x = . if mod(_n, 13) == 0
+	. collapse (mean) x y, by (a)
+	```
+
+	Regressing `y` on `x` yields a biased estimate for b:
+
+	```
+	. reg y x
+	      Source |       SS       df       MS              Number of obs =    1000
+	-------------+------------------------------           F(  1,   998) = 2330.48
+	       Model |  32.6328302     1  32.6328302           Prob > F      =  0.0000
+	    Residual |  13.9746306   998  .014002636           R-squared     =  0.7002
+	-------------+------------------------------           Adj R-squared =  0.6999
+	       Total |  46.6074608   999  .046654115           Root MSE      =  .11833
+	
+	------------------------------------------------------------------------------
+	           y |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+	-------------+----------------------------------------------------------------
+	           x |   1.864172   .0386157    48.28   0.000     1.788395    1.939949
+	       _cons |   .5655158   .0195333    28.95   0.000     .5271848    .6038469
+	------------------------------------------------------------------------------
+	```
+
+	To avoid this situation, first flag/remove all missing observations where any of the variable is missing
+
+	```
+	. clear
+	. set seed 10
+	. set obs 10000
+	. gen a = mod(_n, 1000)
+	. gen x = uniform()
+	. gen y = 2 * x + uniform()
+	. replace y = . if mod(_n, 11) == 0
+	. replace x = . if mod(_n, 13) == 0
+	. keep if !missing(x) & !missing(y)
+	. collapse (mean) x y, by (a)
+	. reg y x
+	
+	      Source |       SS       df       MS              Number of obs =    1000
+	-------------+------------------------------           F(  1,   998) = 4291.64
+	       Model |  42.2154102     1  42.2154102           Prob > F      =  0.0000
+	    Residual |  9.81699173   998  .009836665           R-squared     =  0.8113
+	-------------+------------------------------           Adj R-squared =  0.8111
+	       Total |  52.0324019   999  .052084486           Root MSE      =  .09918
+	
+	------------------------------------------------------------------------------
+	           y |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+	-------------+----------------------------------------------------------------
+	           x |   2.002737   .0305712    65.51   0.000     1.942746    2.062728
+	       _cons |   .4996378   .0154767    32.28   0.000     .4692672    .5300085
+	------------------------------------------------------------------------------
+	```
+
+	This situation is commonly encountered when constructing leave-one-out regressors.
+
 
 # Merge
 - merge m:m does not create a dataset with all the possible combinations between the master and the using dataset. To do a "true" m:m join (i.e. a SQL Outer join or in R, a default `merge`), use `joinby`. The issue is discussed [here](http://www.stata.com/statalist/archive/2012-01/msg00773.html).
