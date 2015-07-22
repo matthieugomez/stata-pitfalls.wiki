@@ -287,17 +287,6 @@ To avoid this issue, create boolean variable alternatively equal 1 and 0, rather
 (4 observations deleted)
 ```
 
-### Count
-`egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code only returns the number of observations with non missing state
-
-```
-. egen temp = count(state == 30)
-```
-To return the number of state with `state == 30`, use
-
-```
-. egen temp = sum(state == 30)
-```
 
 
 # Strings
@@ -347,6 +336,18 @@ Beyond the issue with missing value mentioned above, `collapse` can give unexpec
 	. collapse (sum) a [iw = w]
 	```
 
+# Egen
+### Count
+`egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code only returns the number of observations with non missing state
+
+```
+. egen temp = count(state == 30)
+```
+To return the number of state with `state == 30`, use
+
+```
+. egen temp = sum(state == 30)
+```
 
 # Merge
 - merge m:m does not create a dataset with all the possible combinations between the master and the using dataset. To do a "true" m:m join (i.e. a SQL Outer join or in R, a default `merge`), use `joinby`. The issue is discussed [here](http://www.stata.com/statalist/archive/2012-01/msg00773.html).
