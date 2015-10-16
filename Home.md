@@ -267,7 +267,7 @@ To avoid this issue, create boolean variable alternatively equal 1 and 0, rather
 	. collapse (sum) a [iw = w]
 	```
 
-- `egen count` and `collapse (count)` count the number of **non-missing observations**, not the number of observations that evaluate to true. Therefore, the following code only returns the number of observations with non missing state
+- `egen count` and `collapse (count)` count the number of **non-missing observations** (like SQL), not the number of observations that evaluate to true. Therefore, the following code only returns the number of observations with non missing state
 
   ```
   . egen temp = count(state == 30)
