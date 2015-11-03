@@ -77,7 +77,7 @@ Feel free to share your own stories using the "Edit" button at the top right cor
     +---------------------+
     | a   b   max    min  |
     |---------------------|
-    | 1   1    1      1   |
+    | 1   .    1      1   |
     +---------------------+
     ```
 
