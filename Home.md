@@ -63,7 +63,23 @@ Feel free to share your own stories using the "Edit" button at the top right cor
 	1. | 1   .     .         . |
 	   +-----------------------+
 	```
-	In contrast, commands such as `egen` or `collapse` ignore missing values.
+
+- In contrast, functions such as `max` and `min` systematically omit missing values
+
+    ```
+    . clear
+    . set obs 1
+    . gen a = 1
+    . gen b = .
+    . gen max = max(a, b)
+    . gen min = min(a, b)
+    . list
+    +---------------------+
+    | a   b   max    min  |
+    |---------------------|
+    | 1   1    1      1   |
+    +---------------------+
+    ```
 
 - `collapse (sum)` and `egen sum`, and `rowsum` transform missing values to zero. In particular, the sum of a variable over a set of missing observations is zero, rather than missing
 
