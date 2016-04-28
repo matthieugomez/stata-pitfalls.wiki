@@ -82,7 +82,9 @@ Feel free to share your own stories using the "Edit" button at the top right cor
     +---------------------+
     ```
 
-- `collapse (sum)` and `egen sum`, and `rowsum` transform missing values to zero. In particular, the sum of a variable over a set of missing observations is zero, rather than missing
+- `collapse (sum)` and `egen sum`, and `rowsum` transform missing values to zero. 
+
+        - In the particular case where there are *only* missing values within a group, the sum of a variable is *zero*, not a missing value
 
 	```
 	. clear
@@ -96,7 +98,7 @@ Feel free to share your own stories using the "Edit" button at the top right cor
 	1. |   0      .    . |
 	   +-----------------+
 	```
-	Note that, contrary to `sum`, the functions `mean` or `sd` return missing values : internally, these commands evaluate an expression of the form `0/0` (where the denominator is the number of non missing observations) which evaluates to missing in Stata.
+	In contrast, the functions `mean` or `sd` return missing values : internally, these commands evaluate an expression of the form `0/0` (the denominator corresponds to the number of non missing observations) which evaluates to missing in Stata.
 
 	If you want the sum of missing observations to be missing rather than zero, use a temporary variable to count non-missing observations.
 
