@@ -9,16 +9,17 @@ Feel free to share your own stories using the "Edit" button at the top right cor
 
 ### Sort
 
-- Missing observations for numeric variables are sorted last. Therefore expressions such as
-	```
-	bysort id (time): gen temp = time[_N]
-	```
+- Missing observations for numeric variables are sorted last. 
+       - In particular, the following does not always return the maximum time by id:
+	    ```
+	    bysort id (time): gen temp = time[_N]
+	    ```
 
-	return a missing value rather than the maximum time if some `time` observation is missing. Instead, use
+	    The variable temp can be missing if time is missing in some id. Instead, use
 
-	```
-	egen temp = max(time), by(id)
-	```
+	    ```
+	    egen temp = max(time), by(id)
+	    ```
 
 - In contrast, missing observations for *string* variables are sorted first:
 
