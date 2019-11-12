@@ -10,16 +10,17 @@ Feel free to share your own stories using the "Edit" button at the top right cor
 ### Sort
 
 - Missing observations for numeric variables are sorted last. 
-       - In particular, the following does not always return the maximum time by id:
-	    ```
-	    bysort id (time): gen temp = time[_N]
-	    ```
+   In particular, the following does not always return the maximum time by id:
 
-	    The variable temp can be missing if time is missing in some id. Instead, use
+   ```
+   bysort id (time): gen temp = time[_N]
+   ```
 
-	    ```
-	    egen temp = max(time), by(id)
-	    ```
+   The variable temp can be missing if time is missing in some id. Instead, use
+
+   ```
+   egen temp = max(time), by(id)
+   ```
 
 - In contrast, missing observations for *string* variables are sorted first:
 
@@ -67,55 +68,55 @@ Feel free to share your own stories using the "Edit" button at the top right cor
 
 - In contrast, functions such as `max` and `min` systematically omit missing values
 
-    ```
-    . clear
-    . set obs 1
-    . gen a = 1
-    . gen b = .
-    . gen max = max(a, b)
-    . gen min = min(a, b)
-    . list
-    +---------------------+
-    | a   b   max    min  |
-    |---------------------|
-    | 1   .    1      1   |
-    +---------------------+
-    ```
+   ```
+   . clear
+   . set obs 1
+   . gen a = 1
+   . gen b = .
+   . gen max = max(a, b)
+   . gen min = min(a, b)
+   . list
+   +---------------------+
+   | a   b   max    min  |
+   |---------------------|
+   | 1   .    1      1   |
+   +---------------------+
+   ```
 
 - `collapse (sum)` and `egen sum`, and `rowsum` transform missing values to zero. 
 
-       - In particular, when all observations are missing within a group, the sum of a variable is *zero*, not a missing value. 	The issue is discussed on the Statalist [here](http://www.stata.com/statalist/archive/2004-07/msg00779.html), [here](http://www.stata.com/statalist/archive/2007-10/msg00806.html), [here](http://www.stata.com/statalist/archive/2010-02/msg00422.html)
+   In particular, when all observations are missing within a group, the sum of a variable is *zero*, not a missing value. 	The issue is discussed on the Statalist [here](http://www.stata.com/statalist/archive/2004-07/msg00779.html), [here](http://www.stata.com/statalist/archive/2007-10/msg00806.html), [here](http://www.stata.com/statalist/archive/2010-02/msg00422.html)
 
 
-	  ```
-	  . clear
-	  . set obs 1
-	  . gen a = .
-	  . collapse (sum) sum = a (mean) mean = a (sd) sd = a
-	  . list
-	     +-----------------+
-	     | sum   mean   sd |
-	     |-----------------|
-	  1. |   0      .    . |
-	     +-----------------+
-	  ```
-	  In contrast, the functions `mean` or `sd` return missing values : internally, these commands evaluate an expression of the form `0/0` (the denominator corresponds to the number of non missing observations) which evaluates to missing in Stata. To return a missing value when all observations are missing, you can use a temporary variable to count non-missing observations.
+   ```
+   . clear
+   . set obs 1
+   . gen a = .
+   . collapse (sum) sum = a (mean) mean = a (sd) sd = a
+   . list
+     +-----------------+
+     | sum   mean   sd |
+     |-----------------|
+   1.|   0      .    . |
+     +-----------------+
+   ```
+   In contrast, the functions `mean` or `sd` return missing values : internally, these commands evaluate an expression of the form `0/0` (the denominator corresponds to the number of non missing observations) which evaluates to missing in Stata. To return a missing value when all observations are missing, you can use a temporary variable to count non-missing observations.
 
-	  ```
-	  . clear
-	  . set obs 1
-	  . gen a = .
-	  . gen nonmissing = !missing(a)
-	  . collapse (sum) sum = a  anynonmissing = nonmissing
-	  . replace a = . if anynonmissing == 0
-	  . list
+   ```
+   . clear
+   . set obs 1
+   . gen a = .
+   . gen nonmissing = !missing(a)
+   . collapse (sum) sum = a  anynonmissing = nonmissing
+   . replace a = . if anynonmissing == 0
+   . list
   
-  	      +--------------+
-  	      | a   nonmis~g |
-  	      |--------------|
-	   1. | .          0 |
-	      +--------------+
-	  ```
+   +--------------+
+   | a   nonmis~g |
+   |--------------|
+   | .          0 |
+   +--------------+
+    ```
 
 
 
@@ -321,16 +322,13 @@ Floats can store integers accurately only up to 2^24 = 16,777,216.  In other wor
         
 
 
-- Converting a string to an integer, `real()` converts the string variable to a float by default. Rather, use 
-	
-	````
-	. gen long id_int = real(id)
-	```
-	or
-	```
-	. destring id
-	```
-	which automatically creates a double
+- `real()` converts the string variable to a float. Rather, use 
+   
+   ```
+   destring id
+   ```
+
+   which automatically creates a double
 
 
 - Importing a `csv` file. If the `csv` file contains integers that can't be stored in a float type without loss of accuracy, force all variables to be imported as double
